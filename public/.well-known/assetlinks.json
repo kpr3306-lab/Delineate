@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.delineate.camera",
+        "sha256_cert_fingerprints": ["6B:80:CC:BD:C5:1D:1A:29:D6:F2:14:1F:71:EF:A5:6C:C9:2C:6B:75:28:4E:BA:23:E2:F7:6E:80:B1:DB:32:99"]
+      }
+    }]
