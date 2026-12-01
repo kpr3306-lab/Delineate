@@ -1,6 +1,6 @@
 /* Advanced darkroom ------------------------------------------------------------------------------ */
 .dv-mode button { padding: 7px 14px; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
-.adr { display: grid; gap: 14px; }
+.adr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 .adr-sources { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .adr-sources-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .adr-strip { display: flex; flex: 1; gap: 6px; min-width: 0; overflow-x: auto; padding: 2px; scrollbar-width: thin; }
@@ -9,7 +9,7 @@
 .adr-thumb.is-neg img { filter: invert(1) sepia(0.6) saturate(1.6) hue-rotate(-12deg); }
 .adr-thumb.is-active { border-color: var(--accent); }
 .adr-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
-.adr-stage { display: grid; gap: 10px; min-width: 0; }
+.adr-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
 .adr-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .adr-tools-gap { flex: 1; }
 .adr-tools .round-icon:disabled { opacity: 0.35; cursor: default; }
@@ -22,7 +22,8 @@
 .adr-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 10px; cursor: pointer; }
 .adr-chip input { margin: 0; accent-color: var(--accent); }
 .adr-chip.is-on { border-color: var(--accent); }
-.adr-view { display: grid; place-items: center; min-height: 240px; padding: 12px; border-radius: 16px; background: #141413; touch-action: pan-y; }
+/* minmax(0, 1fr) columns: the 1100 px preview canvas must never size its column, or phones zoom out on every redraw */
+.adr-view { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 240px; padding: 12px; border-radius: 16px; background: #141413; touch-action: pan-y; }
 .adr-frame { position: relative; display: grid; max-width: 100%; }
 .adr-frame > * { grid-area: 1 / 1; }
 .adr-canvas,
